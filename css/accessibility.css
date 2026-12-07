@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Hagigal (חגיגל) — Accessibility Enhancements (SI 5568 / WCAG 2.1 AA)
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  background-color: var(--color-navy-900);
+  color: var(--color-yellow-400);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-yellow-400);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Clear, high-contrast keyboard focus indicator across light & dark surfaces */
+:focus-visible,
+.form-control:focus-visible {
+  outline: 3px solid var(--focus-ring-accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--focus-ring-color);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Ensure [hidden] is never overridden */
+[hidden] {
+  display: none !important;
+}
+
+/* Prevent keyboard focus loss when modal/drawer active */
+body.has-modal-open {
+  overflow: hidden;
+}
+
+/* Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn:hover,
+  .btn--outline-light:hover,
+  .btn--outline-light:focus-visible,
+  .about-chip:hover,
+  .activity-card:hover,
+  .testimonial-card:hover,
+  .gallery-item__btn:hover .gallery-item__img,
+  .social-link:hover,
+  .wa-float:hover {
+    transform: none;
+  }
+
+  .gallery-carousel__arrow:hover {
+    transform: translateY(-50%);
+  }
+
+  .confetti-canvas {
+    display: none !important;
+  }
+}
+
+/* Windows High Contrast / Forced Colors support */
+@media (forced-colors: active) {
+  .btn,
+  .form-control,
+  .activity-card,
+  .testimonial-card,
+  .lightbox__btn,
+  .mobile-drawer__panel,
+  .lightbox__dialog,
+  .toast-banner,
+  .gallery-item,
+  .gallery-carousel__arrow,
+  .wa-float,
+  .privacy-box,
+  .form-status,
+  .social-link,
+  .about-chip,
+  .about-tabpanel,
+  .contact-info-card {
+    border: 1px solid CanvasText;
+  }
+
+  :focus-visible,
+  .form-control:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

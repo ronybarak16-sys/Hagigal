@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Hagigal (חגיגל) — Responsive Layout Rules (Mobile-First)
+   ========================================================================== */
+
+@media (min-width: 480px) {
+  .hero__ctas {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 640px) {
+  .gallery-item,
+  .testimonial-card {
+    flex: 0 0 calc((100% - var(--space-4)) / 2);
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--gutter-desktop);
+  }
+
+  .about-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--space-10);
+  }
+
+  .activities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-grid--2col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-field--full {
+    grid-column: 1 / -1;
+  }
+
+  .whatsapp-banner__inner {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .legal-content {
+    padding: var(--space-8);
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+
+  .section {
+    padding-block: var(--section-py-desktop);
+  }
+
+  .nav-desktop {
+    display: block;
+  }
+
+  .header-cta-desktop {
+    display: inline-flex;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .hero {
+    padding-block: var(--space-12) calc(var(--space-16) + 1rem);
+  }
+
+  .hero__grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-10);
+  }
+
+  .contact-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--space-8);
+  }
+
+  .contact-form-card {
+    padding: var(--space-8);
+  }
+
+  .gallery-item,
+  .testimonial-card {
+    flex: 0 0 calc((100% - (var(--space-4) * 2)) / 3);
+  }
+
+  .gallery-carousel__arrow--prev {
+    inset-inline-start: -1.25rem;
+  }
+
+  .gallery-carousel__arrow--next {
+    inset-inline-end: -1.25rem;
+  }
+
+  .wa-float__label {
+    display: inline;
+  }
+
+  .site-footer {
+    padding-bottom: var(--space-8);
+  }
+}
