@@ -133,19 +133,34 @@
       if (!invitedCountInput) return true;
       const raw = invitedCountInput.value.trim();
       if (!raw) {
-        setFieldError(invitedCountInput, 'invitedCount-error', '');
-        return true; // Optional field
+        setFieldError(invitedCountInput, 'invitedCount-error', 'נא להזין כמה ילדים מוזמנים.');
+        return false;
       }
       const count = Number(raw);
       if (!Number.isInteger(count) || count < 1 || count > 500) {
         setFieldError(
           invitedCountInput,
           'invitedCount-error',
-          'יש להזין מספר ילדים שלם בין 1 ל-500 (או להשאיר ריק).'
+          'יש להזין מספר ילדים שלם בין 1 ל-500.'
         );
         return false;
       }
       setFieldError(invitedCountInput, 'invitedCount-error', '');
+      return true;
+    }
+
+    function validateEventLocation() {
+      if (!eventLocationInput) return true;
+      const value = eventLocationInput.value.trim();
+      if (!value) {
+        setFieldError(eventLocationInput, 'eventLocation-error', 'נא להזין איפה האירוע מתקיים בארץ.');
+        return false;
+      }
+      if (value.length < 2) {
+        setFieldError(eventLocationInput, 'eventLocation-error', 'נא להזין שם עיר או יישוב תקין (לפחות 2 תווים).');
+        return false;
+      }
+      setFieldError(eventLocationInput, 'eventLocation-error', '');
       return true;
     }
 
@@ -184,7 +199,7 @@
     function buildWhatsAppMessage(data) {
       const activityLabels = {
         sports: 'יום הולדת/ יום גיבוש ספורטיבי',
-        football: 'יום הולדת/ יום גיבוש כדורגל',
+        football: 'יום הולדת כדורגל',
       };
 
       const lines = [
@@ -193,14 +208,14 @@
         `טלפון: ${data.phone}`,
       ];
 
-      if (data.childAge) {
-        lines.push(`גיל הילד/ה: ${data.childAge}`);
+      if (data.invitedCount) {
+        lines.push(`כמה ילדים מוזמנים: ${data.invitedCount}`);
       }
       if (data.eventLocation) {
         lines.push(`איפה זה בארץ: ${data.eventLocation}`);
       }
-      if (data.invitedCount) {
-        lines.push(`כמה ילדים מוזמנים: ${data.invitedCount}`);
+      if (data.childAge) {
+        lines.push(`גיל הילד/ה: ${data.childAge}`);
       }
       if (data.selectedActivity) {
         lines.push(`סוג החגיגה: ${activityLabels[data.selectedActivity] || data.selectedActivity}`);
@@ -251,6 +266,15 @@
       });
     }
 
+    if (eventLocationInput) {
+      eventLocationInput.addEventListener('blur', validateEventLocation);
+      eventLocationInput.addEventListener('input', () => {
+        if (eventLocationInput.getAttribute('aria-invalid') === 'true') {
+          validateEventLocation();
+        }
+      });
+    }
+
     privacyAckCheckbox.addEventListener('change', validatePrivacyAck);
 
     form.addEventListener('submit', async (event) => {
@@ -271,12 +295,20 @@
 
       const validName = validateParentName();
       const validPhone = validatePhone();
-      const validAge = validateChildAge();
       const validInvitedCount = validateInvitedCount();
+      const validLocation = validateEventLocation();
+      const validAge = validateChildAge();
       const validPrivacy = validatePrivacyAck();
 
-      if (!validName || !validPhone || !validAge || !validInvitedCount || !validPrivacy) {
-        const invalidCount = [validName, validPhone, validAge, validInvitedCount, validPrivacy].filter((v) => !v).length;
+      if (!validName || !validPhone || !validInvitedCount || !validLocation || !validAge || !validPrivacy) {
+        const invalidCount = [
+          validName,
+          validPhone,
+          validInvitedCount,
+          validLocation,
+          validAge,
+          validPrivacy,
+        ].filter((v) => !v).length;
         const firstInvalid = form.querySelector('[aria-invalid="true"]');
         if (global.HagigalA11y) {
           global.HagigalA11y.announce(`נמצאו ${invalidCount} שדות הדורשים תיקון בטופס.`);

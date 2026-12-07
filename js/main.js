@@ -70,7 +70,7 @@
 
     const labelMap = {
       sports: 'יום הולדת/ יום גיבוש ספורטיבי',
-      football: 'יום הולדת/ יום גיבוש כדורגל',
+      football: 'יום הולדת כדורגל',
     };
 
     triggers.forEach((trigger) => {

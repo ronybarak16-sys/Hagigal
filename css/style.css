@@ -785,7 +785,7 @@ ul, ol {
 
 .about-media {
   position: relative;
-  max-width: 24rem;
+  max-width: 26rem;
   margin-inline: auto;
 }
 
@@ -799,9 +799,9 @@ ul, ol {
 
 .about-media__frame img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: 48% 15%;
 }
 
 .about-media__badge {
