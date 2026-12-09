@@ -81,7 +81,7 @@ npx serve . -l 8080
 ## רשימת השלמות לפני העלייה לאוויר (Pre-Launch Checklist)
 
 - [x] הגדרת פרטי העסק (`גל שלהבת`, `211586227`, `מרכז`, `gal.shalhevet@gmail.com`, `0555081171`) וחיבור הוואטסאפ והטופס ב-`js/content.js`.
-- [ ] החלפת `[PRODUCTION_DOMAIN]` ב-`index.html`, `privacy-policy.html`, `accessibility.html`, `robots.txt` ו-`sitemap.xml`.
+- [x] החלפת `[PRODUCTION_DOMAIN]` ב-`index.html`, `privacy-policy.html`, `accessibility.html`, `robots.txt` ו-`sitemap.xml` לכתובת `ronybarak16-sys.github.io/Hagigal`.
 - [ ] הוספת תמונת `assets/images/hero/og-image.jpg` בגודל `1200x630` (JPG/PNG) לשיתוף תקין בוואטסאפ ובפייסבוק.
 - [x] שילוב הלוגו (`LOGO.png`), התמונה הראשית (`main.jpeg`), התמונה של גל (`IMG_3164 (1).jpeg`) ו-13 תמונות הגלריה המטושטשות לפרטיות הילדים (`hagigal1-blurred.jpg`–`hagigal13-blurred.jpg`).
 - [ ] סקירה משפטית סופית (תאריכי העדכון ב-`accessibility.html` וב-`privacy-policy.html` עודכנו ל-`07/12/2026`), והסרת תגית `noindex` והערות הטיוטה לאחר האישור.

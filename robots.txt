@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace [PRODUCTION_DOMAIN] with your verified HTTPS domain before launch
-Sitemap: https://[PRODUCTION_DOMAIN]/sitemap.xml
+Sitemap: https://ronybarak16-sys.github.io/Hagigal/sitemap.xml
