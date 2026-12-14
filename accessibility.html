@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>הצהרת נגישות | חגיגל</title>
-  <meta name="description" content="הצהרת הנגישות של אתר חגיגל בהתאם לתקן ישראלי ת&quot;י 5568 והנחיות WCAG 2.1 AA.">
+  <meta name="description" content="הצהרת הנגישות של אתר חגיגל בהתאם לתקן ישראלי ת&quot;י 5568 ברמה AA.">
   <!-- Legal subpage kept noindex until final review by business owner -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://ronybarak16-sys.github.io/Hagigal/accessibility.html">
@@ -16,6 +16,9 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/accessibility.css">
+  <link rel="stylesheet" href="css/a11y-widget.css">
+  <!-- Applies saved accessibility settings before first paint (must stay non-deferred) -->
+  <script src="js/a11y-prefs.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">דלגו לתוכן הראשי</a>
@@ -38,7 +41,7 @@
       <div class="container container--narrow">
         <h1 class="legal-hero__title">הצהרת נגישות — חגיגל</h1>
         <p class="legal-hero__meta">
-          עדכון אחרון: 7 בדצמבר 2026 (07/12/2026)
+          עדכון אחרון: 14 בדצמבר 2026 (14/12/2026)
         </p>
       </div>
     </section>
@@ -58,12 +61,15 @@
 
           <h2>2. תקן הנגישות ורמת ההתאמה</h2>
           <p>
-            אתר זה פותח תוך שאיפה לעמידה בדרישות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ובהתאמה להנחיות <strong>תקן ישראלי ת״י 5568</strong> המבוסס על קווי ההנחיה <strong>WCAG 2.1</strong> ברמה <strong>AA</strong>.
+            אתר זה פותח תוך שאיפה לעמידה בדרישות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013, ובהתאמה להנחיות <strong>תקן ישראלי ת״י 5568</strong> המבוסס על קווי ההנחיה <strong>WCAG 2.0</strong> של ארגון W3C ברמה <strong>AA</strong>. בנוסף, האתר שואף לעמוד בהנחיות המעודכנות <strong>WCAG 2.1</strong> ברמה AA.
           </p>
           <p>
             בדיקת הנגישות האחרונה בוצעה בתאריך
             7 בדצמבר 2026 (07/12/2026)
             באמצעות בדיקות קוד, ניגודיות צבעים ונגישות מקלדת.
+          </p>
+          <p>
+            האתר מותאם לתצוגה בדפדפנים הנפוצים בגרסאותיהם העדכניות (Chrome, Safari, Edge, Firefox) במחשב ובטלפון נייד, ולעבודה עם תוכנות קורא מסך נפוצות.
           </p>
 
           <h2>3. התאמות הנגישות המיושמות באתר</h2>
@@ -74,17 +80,33 @@
             <li>שמירה על יחסי ניגודיות צבעים גבוהים והימנעות מהסתמכות על צבע בלבד.</li>
             <li>תוויות טופס מקושרות, הנחיות מוקדמות והודעות שגיאה וסטטוס נגישות לקוראי מסך.</li>
             <li>טקסטים חלופיים תיאוריים לתמונות רלוונטיות והסתרת אלמנטים דקורטיביים מקורא מסך.</li>
-            <li>תמיכה בהגדרת הפחתת תנועה של מערכת ההפעלה (<code>prefers-reduced-motion</code>) ובתצוגה רספונסיבית.</li>
+            <li>כפתור לעצירת הגלילה האוטומטית בגלריית התמונות ובהמלצות, עצירה אוטומטית בעת ריחוף או מיקוד, ותמיכה בהגדרת הפחתת תנועה של מערכת ההפעלה (<code>prefers-reduced-motion</code>).</li>
+            <li>תמיכה בהגדלת טקסט עד 200% באמצעות הדפדפן ללא אובדן תוכן, ותצוגה רספונסיבית במסכים בכל גודל.</li>
           </ul>
+
+          <h3>תפריט הגדרות נגישות</h3>
+          <p>
+            בכל עמודי האתר מופיע כפתור נגישות עגול בפינת המסך. לחיצה עליו פותחת חלון הגדרות שבו ניתן להגדיל או להקטין את גודל הטקסט (80%–150%), להפעיל מצב ניגודיות גבוהה, להדגיש קישורים, לעבור לגופן קריא ולעצור אנימציות ותנועה. ההגדרות נשמרות בדפדפן ונשארות פעילות במעבר בין העמודים, וניתן לאפס אותן בכל עת.
+          </p>
 
           <h2>4. מגבלות נגישות ידועות</h2>
           <p>
-            נכון לעכשיו אין מגבלות נגישות ידועות באתר. האתר מתוחזק ונבדק לשמירה על נגישות רציפה, וגם תכנים עתידיים שיתווספו לגלריה יפורסמו עם טקסט חלופי מתאים. אם בכל זאת נתקלתם בקושי או במגבלה כלשהי, נשמח שתפנו אלינו בפרטי הקשר שלהלן ונטפל בכך בהקדם.
+            אנו עושים מאמצים לשמור על נגישות האתר, אך ייתכן שיתגלו בו רכיבים שטרם הונגשו במלואם. להלן מגבלות ידועות:
+          </p>
+          <ul>
+            <li>שירותים חיצוניים שהאתר מקשר אליהם (WhatsApp, Instagram, Facebook) אינם בשליטת העסק, ורמת הנגישות שלהם באחריות מפעיליהם.</li>
+            <li>בחלק מתמונות הגלריה טושטשו פני הילדים לשמירה על פרטיותם, ולכן הטקסט החלופי מתאר את האירוע באופן כללי.</li>
+          </ul>
+          <p>
+            תכנים עתידיים שיתווספו לאתר יפורסמו עם טקסט חלופי מתאים. אם נתקלתם בקושי או במגבלה כלשהי, נשמח שתפנו אלינו בפרטי הקשר שלהלן ונטפל בכך בהקדם.
           </p>
 
           <h2>5. הסדרי נגישות פיזיים</h2>
           <p>
             פעילות חגיגל מתקיימת באזור <strong>מרכז</strong> במיקומים חיצוניים או בבית הלקוח לפי תיאום מראש, ואין לעסק משרד או חנות לקבלת קהל פיזית. תיאום ההפעלה והמענה ללקוחות מתבצעים באופן מלא באמצעים דיגיטליים וטלפוניים נגישים.
+          </p>
+          <p>
+            <strong>נגישות ההפעלה עצמה:</strong> חשוב לנו שכל ילד וילדה ישתתפו בחגיגה. ניתן לפנות מראש כדי לתאם התאמות בפעילות למשתתפים עם מוגבלות, ונעשה כל מאמץ סביר להתאים את המשחקים והתחנות. נגישות מקום האירוע (חניה, דרכי גישה ושירותים) היא באחריות מארגן האירוע.
           </p>
 
           <h2>6. פרטי יצירת קשר בנושאי נגישות</h2>
@@ -98,6 +120,9 @@
             <li><strong>דוא״ל:</strong> <a class="privacy-box__link" data-mailto-link href="mailto:gal.shalhevet@gmail.com" dir="ltr">gal.shalhevet@gmail.com</a></li>
             <li><strong>פנייה כתובה (לבעלי מוגבלות בשמיעה):</strong> בהודעת <a class="privacy-box__link" href="https://wa.me/972555081171" target="_blank" rel="noopener noreferrer">WhatsApp (<span dir="ltr">0555081171</span>)</a>, דרך טופס יצירת הקשר באתר או בדוא״ל <a class="privacy-box__link" href="mailto:gal.shalhevet@gmail.com" dir="ltr">gal.shalhevet@gmail.com</a>.</li>
           </ul>
+          <p>
+            בפנייתכם, נשמח אם תפרטו את תיאור הבעיה, העמוד שבו נתקלתם בה ואת סוג הדפדפן והטכנולוגיה המסייעת שבה השתמשתם. נשתדל להשיב לכל פנייה בתוך 7 ימי עסקים.
+          </p>
         </article>
       </div>
     </section>
@@ -109,11 +134,20 @@
       <div class="footer-legal-links">
         <a class="footer-link" href="index.html">דף הבית</a>
         <a class="footer-link" href="privacy-policy.html">מדיניות פרטיות</a>
+        <a class="footer-link" href="terms.html">תנאי שימוש</a>
       </div>
     </div>
   </footer>
 
+  <!-- Accessibility settings trigger (round blue icon) — opens the panel built by js/a11y-widget.js -->
+  <button id="a11y-toggle" class="a11y-float" type="button" aria-label="פתיחת הגדרות נגישות" title="הגדרות נגישות" aria-expanded="false" aria-controls="a11y-panel">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="4.25" r="2.1"></circle>
+      <path d="M4.6 7.6a1 1 0 0 1 1.2-.75c2 .5 4.1.75 6.2.75s4.2-.25 6.2-.75a1 1 0 1 1 .48 1.94c-1.6.4-3.24.66-4.9.77v3.2l1.9 6.6a1 1 0 1 1-1.92.56L12 14.6l-1.76 5.32a1 1 0 1 1-1.92-.56l1.9-6.6v-3.2a28 28 0 0 1-4.9-.77 1 1 0 0 1-.72-1.19z"></path>
+    </svg>
+  </button>
   <script src="js/content.js" defer></script>
+  <script src="js/a11y-widget.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

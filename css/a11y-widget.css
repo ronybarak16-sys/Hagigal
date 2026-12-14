@@ -1,0 +1,353 @@
+/* ==========================================================================
+   חגיגל — Accessibility settings panel + user-selected display modes
+   Modes are classes on <html>, set by js/a11y-prefs.js before first paint.
+   ========================================================================== */
+
+:root {
+  --a11y-ink: #1E2A78;        /* deep indigo: panel border, text, active state */
+  --a11y-ink-hover: #151E5C;
+  --a11y-ink-tint: #EEF0FB;
+}
+
+/* ---------- Floating trigger (round blue icon) ---------- */
+.a11y-float {
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+}
+
+.a11y-float[aria-expanded="true"] {
+  background-color: var(--a11y-ink);
+}
+
+/* ---------- Panel ---------- */
+.a11y-panel {
+  position: fixed;
+  z-index: 96; /* above the decorative page-load confetti (95) */
+  inset-inline-start: 1rem;
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 56px + 0.6rem);
+  width: min(17.5rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 7rem);
+  max-height: calc(100dvh - 7rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 0.75rem;
+  background-color: #FFFFFF;
+  color: var(--a11y-ink);
+  border: 2px solid var(--a11y-ink);
+  border-radius: var(--radius-md, 1.25rem);
+  box-shadow: 0 20px 48px rgba(13, 27, 42, 0.22);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: start;
+}
+
+.a11y-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.a11y-panel__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--a11y-ink);
+}
+
+.a11y-panel__close,
+.a11y-panel__step,
+.a11y-panel__toggle,
+.a11y-panel__reset {
+  font: inherit;
+  color: var(--a11y-ink);
+  background-color: #FFFFFF;
+  border: 2px solid var(--a11y-ink);
+  cursor: pointer;
+}
+
+.a11y-panel__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.a11y-panel__close:hover,
+.a11y-panel__step:hover,
+.a11y-panel__toggle:hover,
+.a11y-panel__reset:hover {
+  background-color: var(--a11y-ink-tint);
+}
+
+/* Text size row */
+.a11y-panel__section {
+  display: flex;
+  flex-wrap: wrap; /* stepper drops below the label at large text sizes instead of overflowing */
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.5rem;
+  border: 2px solid var(--a11y-ink);
+  border-radius: var(--radius-sm, 0.65rem);
+}
+
+.a11y-panel__label {
+  font-weight: 700;
+}
+
+.a11y-panel__stepper {
+  display: flex;
+  margin-inline-start: auto;
+  align-items: center;
+  gap: 0.35rem;
+  direction: ltr; /* keep − on the left and + on the right */
+}
+
+.a11y-panel__step {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.a11y-panel__step[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.a11y-panel__value {
+  min-width: 2.9em;
+  text-align: center;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Toggle grid */
+.a11y-panel__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.a11y-panel__toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 3.6rem;
+  padding: 0.4rem 0.3rem;
+  border-radius: var(--radius-sm, 0.65rem);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.a11y-panel__toggle-icon {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.a11y-panel__toggle-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.a11y-panel__toggle[aria-pressed="true"] {
+  background-color: var(--a11y-ink);
+  color: #FFFFFF;
+}
+
+.a11y-panel__toggle[aria-pressed="true"]::after {
+  content: '✓ פעיל';
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.a11y-panel__toggle[aria-pressed="true"]:hover {
+  background-color: var(--a11y-ink-hover);
+}
+
+.a11y-panel__reset {
+  display: block;
+  width: 100%;
+  min-height: 38px;
+  border-radius: var(--radius-pill, 9999px);
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+}
+
+.a11y-panel__statement {
+  display: block;
+  text-align: center;
+  color: var(--a11y-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  padding: 0.3rem;
+}
+
+/* ==========================================================================
+   Mode: highlight links
+   ========================================================================== */
+html.a11y-highlight-links a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 3px;
+  outline: 2px solid #0D1B2A !important;
+  outline-offset: 2px;
+  background-color: #FFE066 !important;
+  color: #0D1B2A !important;
+}
+
+/* ==========================================================================
+   Mode: readable font
+   ========================================================================== */
+html.a11y-readable-font {
+  --font-display: Arial, 'Assistant', Helvetica, sans-serif;
+  --font-body: Arial, 'Assistant', Helvetica, sans-serif;
+}
+
+html.a11y-readable-font body,
+html.a11y-readable-font body *:not(svg):not(svg *) {
+  font-family: Arial, 'Assistant', Helvetica, sans-serif !important;
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   Mode: stop animations
+   ========================================================================== */
+html.a11y-no-animations {
+  scroll-behavior: auto !important;
+}
+
+html.a11y-no-animations *,
+html.a11y-no-animations *::before,
+html.a11y-no-animations *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html.a11y-no-animations .confetti-canvas,
+html.a11y-no-animations .gallery-carousel__pause {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Mode: high contrast (black background, white text, yellow links/focus)
+   ========================================================================== */
+html.a11y-high-contrast,
+html.a11y-high-contrast body {
+  background: #000000 !important;
+}
+
+html.a11y-high-contrast body *:not(img):not(video):not(svg):not(svg *):not(canvas) {
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html.a11y-high-contrast body *::before,
+html.a11y-high-contrast body *::after {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html.a11y-high-contrast a,
+html.a11y-high-contrast a * {
+  color: #FFE066 !important;
+}
+
+html.a11y-high-contrast a:not(.btn):not(.wa-float):not(.social-link) {
+  text-decoration: underline !important;
+}
+
+html.a11y-high-contrast .btn,
+html.a11y-high-contrast button,
+html.a11y-high-contrast .wa-float,
+html.a11y-high-contrast .a11y-float,
+html.a11y-high-contrast .social-link,
+html.a11y-high-contrast input,
+html.a11y-high-contrast select,
+html.a11y-high-contrast textarea,
+html.a11y-high-contrast .activity-card,
+html.a11y-high-contrast .testimonial-card,
+html.a11y-high-contrast .contact-info-card,
+html.a11y-high-contrast .contact-form-card,
+html.a11y-high-contrast .legal-content,
+html.a11y-high-contrast .privacy-box {
+  border: 2px solid #FFFFFF !important;
+}
+
+html.a11y-high-contrast ::placeholder {
+  color: #D0D0D0 !important;
+  opacity: 1;
+}
+
+html.a11y-high-contrast svg [fill]:not([fill="none"]),
+html.a11y-high-contrast svg[fill]:not([fill="none"]) {
+  fill: currentColor !important;
+}
+
+html.a11y-high-contrast svg [stroke]:not([stroke="none"]),
+html.a11y-high-contrast svg[stroke]:not([stroke="none"]) {
+  stroke: currentColor !important;
+}
+
+html.a11y-high-contrast .hero__wave {
+  display: none !important;
+}
+
+html.a11y-high-contrast .gallery-carousel__dot::after {
+  background-color: #FFFFFF !important;
+}
+
+html.a11y-high-contrast .gallery-carousel__dot[aria-current="true"]::after {
+  background-color: #FFE066 !important;
+}
+
+html.a11y-high-contrast :focus-visible {
+  outline: 3px solid #FFE066 !important;
+  outline-offset: 3px;
+}
+
+html.a11y-high-contrast .form-error {
+  color: #FF8A80 !important;
+}
+
+/* Panel and pressed states stay clearly distinguishable in high contrast */
+html.a11y-high-contrast .a11y-panel {
+  border: 2px solid #FFFFFF !important;
+}
+
+html.a11y-high-contrast .a11y-panel__toggle[aria-pressed="true"],
+html.a11y-high-contrast .a11y-panel__toggle[aria-pressed="true"] *,
+html.a11y-high-contrast .a11y-float[aria-expanded="true"] {
+  background-color: #FFE066 !important;
+  color: #000000 !important;
+}
+
+/* Highlight links wins over high-contrast link colours when both are on */
+html.a11y-high-contrast.a11y-highlight-links a,
+html.a11y-high-contrast.a11y-highlight-links a * {
+  background-color: #FFE066 !important;
+  color: #000000 !important;
+  outline-color: #FFFFFF !important;
+}

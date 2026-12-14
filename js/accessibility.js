@@ -160,6 +160,7 @@
     let isFocusPaused = false;
     let isExternalPaused = false;
     let isTouchPaused = false;
+    let isUserPaused = false;
     let autoplayTimer = null;
     let resetTimer = null;
 
@@ -214,6 +215,8 @@
         !isFocusPaused &&
         !isExternalPaused &&
         !isTouchPaused &&
+        !isUserPaused &&
+        !document.documentElement.classList.contains('a11y-no-animations') &&
         !document.hidden;
 
       if (shouldRun) {
@@ -378,7 +381,28 @@
       );
     }
 
+    // WCAG 2.2.2 (Pause, Stop, Hide): auto-advancing content must offer a persistent pause control.
+    const controlsEl = carouselEl ? carouselEl.querySelector('.gallery-carousel__controls') : null;
+    if (controlsEl && totalItems > 1 && !prefersReducedMotion) {
+      const pauseBtn = document.createElement('button');
+      pauseBtn.type = 'button';
+      pauseBtn.className = 'gallery-carousel__pause';
+      const renderPauseBtn = () => {
+        pauseBtn.setAttribute('aria-pressed', String(isUserPaused));
+        pauseBtn.textContent = isUserPaused ? '▶ הפעלת גלילה אוטומטית' : '❚❚ עצירת גלילה אוטומטית';
+      };
+      renderPauseBtn();
+      pauseBtn.addEventListener('click', () => {
+        isUserPaused = !isUserPaused;
+        renderPauseBtn();
+        syncAutoplay();
+      });
+      controlsEl.appendChild(pauseBtn);
+    }
+
     document.addEventListener('visibilitychange', syncAutoplay);
+    // Re-evaluate when the user toggles "stop animations" in the accessibility panel.
+    document.addEventListener('hagigal:a11y-change', syncAutoplay);
     if (typeof global.addEventListener === 'function') {
       global.addEventListener('resize', () => applyTransform(true));
     }

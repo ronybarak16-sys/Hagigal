@@ -8,13 +8,19 @@
   </url>
   <url>
     <loc>https://ronybarak16-sys.github.io/Hagigal/privacy-policy.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://ronybarak16-sys.github.io/Hagigal/terms.html</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://ronybarak16-sys.github.io/Hagigal/accessibility.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

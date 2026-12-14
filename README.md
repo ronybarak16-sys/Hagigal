@@ -11,6 +11,7 @@ hagigal/
 ├── index.html                 # דף הנחיתה הראשי
 ├── privacy-policy.html        # טיוטת מדיניות פרטיות
 ├── accessibility.html         # טיוטת הצהרת נגישות
+├── terms.html                 # טיוטת תנאי שימוש
 ├── robots.txt                 # הנחיות לסורקי חיפוש
 ├── sitemap.xml                # מפת אתר
 ├── css/
@@ -61,7 +62,7 @@ npx serve . -l 8080
 3. **תמונה של גל (`about`):** מוגדרת כעת לתמונה [`assets/images/gal/IMG_3164 (1).jpeg`](assets/images/gal/IMG_3164%20(1).jpeg).
 4. **גלריית תמונות וסרטונים (`gallery`):**
    - כוללת כעת את כל 13 התמונות המעובדות עם טשטוש פנים של הילדים (`hagigal1-blurred.jpg`–`hagigal13-blurred.jpg`), בעוד גל המפעיל נשמר חד וברור.
-   - בעת הוספת סרטונים או תמונות נוספות בעתיד, סמנו `isPlaceholder: false`, כתבו `alt` תיאורי בעברית, וודאו הסכמת הורים מפורשת לפרסום תמונות ילדים.
+   - בעת הוספת סרטונים או תמונות נוספות בעתיד, סמנו `isPlaceholder: false`, כתבו `alt` תיאורי בעברית, וודאו שפני הילדים מטושטשים לפני הפרסום.
 5. **המלצות הורים (`testimonials`):**
    - מוגדרות כעת במצב `publishMode: 'live'` עם 9 המלצות של אימהות (`שירי, קריית מוצקין` עד `ליאת, קריית מלאכי`). ניתן להוסיף או לערוך המלצות בקובץ `js/content.js`.
 
@@ -84,6 +85,7 @@ npx serve . -l 8080
 - [x] החלפת `[PRODUCTION_DOMAIN]` ב-`index.html`, `privacy-policy.html`, `accessibility.html`, `robots.txt` ו-`sitemap.xml` לכתובת `ronybarak16-sys.github.io/Hagigal`.
 - [ ] הוספת תמונת `assets/images/hero/og-image.jpg` בגודל `1200x630` (JPG/PNG) לשיתוף תקין בוואטסאפ ובפייסבוק.
 - [x] שילוב הלוגו (`LOGO.png`), התמונה הראשית (`main.jpeg`), התמונה של גל (`IMG_3164 (1).jpeg`) ו-13 תמונות הגלריה המטושטשות לפרטיות הילדים (`hagigal1-blurred.jpg`–`hagigal13-blurred.jpg`).
-- [ ] סקירה משפטית סופית (תאריכי העדכון ב-`accessibility.html` וב-`privacy-policy.html` עודכנו ל-`07/12/2026`), והסרת תגית `noindex` והערות הטיוטה לאחר האישור.
+- [ ] סקירה משפטית סופית של `accessibility.html`, `privacy-policy.html` ו-`terms.html` (עודכנו ל-`14/12/2026`), והסרת תגית `noindex` והערות הטיוטה לאחר האישור.
+- [ ] וידוא הסכמת הממליצות לפרסום ההמלצות.
 - [ ] מחיקת תמונות המקור הלא-מטושטשות (`hagigal1.JPG`–`hagigal13.jpg`) מתיקיית `assets/images/gallery/` לפני העלאה לשרת ציבורי.
 - [ ] הפעלת האתר על גבי דומיין מאובטח (`HTTPS`).

@@ -79,7 +79,8 @@ body.has-modal-open {
   .testimonial-card:hover,
   .gallery-item__btn:hover .gallery-item__img,
   .social-link:hover,
-  .wa-float:hover {
+  .wa-float:hover,
+  .a11y-float:hover {
     transform: none;
   }
 
@@ -105,6 +106,7 @@ body.has-modal-open {
   .gallery-item,
   .gallery-carousel__arrow,
   .wa-float,
+  .a11y-float,
   .privacy-box,
   .form-status,
   .social-link,

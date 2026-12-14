@@ -317,6 +317,8 @@
       return null;
     }
 
+    if (document.documentElement.classList.contains('a11y-no-animations')) return null;
+
     if (typeof global.requestAnimationFrame !== 'function') return null;
 
     const canvas = document.createElement('canvas');
