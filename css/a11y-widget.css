@@ -10,10 +10,34 @@
 }
 
 /* ---------- Floating trigger (round blue icon) ---------- */
+/* Self-contained: does not depend on style.css, so a stale cached style.css can't break it. */
 .a11y-float {
-  cursor: pointer;
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  inset-inline-start: 1rem;
+  z-index: var(--z-floating, 50);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0;
   padding: 0;
+  border-radius: 50%;
+  background-color: #0056B3;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 20px 48px rgba(13, 27, 42, 0.18);
   font: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.a11y-float:hover {
+  background-color: #003E82;
+  transform: translateY(-2px);
 }
 
 .a11y-float[aria-expanded="true"] {

@@ -1807,30 +1807,6 @@ textarea.form-control {
   display: none;
 }
 
-/* Round blue accessibility icon — opposite corner from the WhatsApp button */
-.a11y-float {
-  position: fixed;
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  inset-inline-start: 1rem;
-  z-index: var(--z-floating);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background-color: #0056B3;
-  color: #FFFFFF;
-  border: 2px solid #FFFFFF;
-  box-shadow: var(--shadow-lg);
-  transition: transform var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
-}
-
-.a11y-float:hover {
-  background-color: #003E82;
-  transform: translateY(-2px);
-}
-
 .toast-banner {
   position: fixed;
   bottom: 5.5rem;
