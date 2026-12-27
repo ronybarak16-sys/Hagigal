@@ -7,3 +7,12 @@ desktop.ini
 # Privacy: keep unblurred source gallery images local only (never push to public remote)
 assets/images/gallery/*
 !assets/images/gallery/*-blurred.jpg
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Dependencies & Vercel local state
+node_modules/
+.vercel

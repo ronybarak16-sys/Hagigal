@@ -1,0 +1,24 @@
+# Privacy: never upload the unblurred source gallery images.
+# Listed one by one because the Vercel CLI did not honour the
+# "gallery/*" + "!*-blurred.jpg" rules in .gitignore.
+/assets/images/gallery/hagigal1.JPG
+/assets/images/gallery/hagigal10.jpg
+/assets/images/gallery/hagigal11.JPG
+/assets/images/gallery/hagigal12.JPG
+/assets/images/gallery/hagigal13.jpg
+/assets/images/gallery/hagigal2.jpg
+/assets/images/gallery/hagigal3.JPG
+/assets/images/gallery/hagigal4.jpg
+/assets/images/gallery/hagigal5.jpeg
+/assets/images/gallery/hagigal6.jpg
+/assets/images/gallery/hagigal7.jpg
+/assets/images/gallery/hagigal8.jpeg
+/assets/images/gallery/hagigal9.jpg
+
+# Secrets & local files
+.env
+.env.*
+node_modules
+.vercel
+.git
+README.md

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ronybarak16-sys.github.io/Hagigal/sitemap.xml
+Sitemap: https://hagigal.com/sitemap.xml
